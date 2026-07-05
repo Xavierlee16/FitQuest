@@ -26,10 +26,13 @@ It also enables Row Level Security, creates policies, adds indexes and triggers,
 
 1. Authentication -> Providers -> Email
    - Enable Email provider.
-   - Choose whether email confirmation is required.
+   - Turn off email confirmation for FitQuest's current instant signup flow.
+   - With confirmation off, Supabase returns a session immediately and the app sends the user to the Dashboard.
 2. Authentication -> URL Configuration
    - Add the Vercel production URL to Site URL.
+   - Add the Vercel production URL to Redirect URLs.
    - Add local dev URL, usually `http://localhost:5173`, to Redirect URLs.
+   - If confirmation is ever turned back on, these settings prevent confirmation links from pointing to localhost.
 3. Project Settings -> API
    - Confirm the anon key matches `VITE_SUPABASE_ANON_KEY`.
 4. Table Editor

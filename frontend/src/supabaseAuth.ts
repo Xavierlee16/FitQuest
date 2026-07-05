@@ -17,6 +17,10 @@ function validatePassword(password: string) {
   return password.length >= 8 && /[A-Za-z]/.test(password) && /\d/.test(password);
 }
 
+function getAuthRedirectUrl() {
+  return globalThis.location?.origin;
+}
+
 function profileToAuthUser(profile: ProfileRow, fallbackEmail: string): AuthUser {
   return {
     id: profile.id,
@@ -119,6 +123,7 @@ export async function registerSupabaseAccount(payload: {
     email,
     password: payload.password,
     options: {
+      emailRedirectTo: getAuthRedirectUrl(),
       data: {
         name: payload.name.trim(),
         goal: payload.goal,
@@ -128,7 +133,11 @@ export async function registerSupabaseAccount(payload: {
 
   if (error) throw error;
   if (!data.user?.email) {
-    throw new Error("Check your email to confirm your account, then log in.");
+    throw new Error("Could not create your account.");
+  }
+
+  if (!data.session?.access_token) {
+    throw new Error("Account created, but Supabase email confirmation is still enabled. Disable email confirmations in Supabase Auth so new users can enter FitQuest immediately.");
   }
 
   const authUser = await ensureProfile({
@@ -140,7 +149,7 @@ export async function registerSupabaseAccount(payload: {
   });
 
   return {
-    token: data.session?.access_token ?? "",
+    token: data.session.access_token,
     user: authUser,
   };
 }
