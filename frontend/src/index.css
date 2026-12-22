@@ -1,0 +1,53 @@
+:root {
+  --text: #625c6b;
+  --text-h: #2e2933;
+  --bg: #fffefc;
+  --card-surface: #fffefc;
+  --card-glow: radial-gradient(ellipse 260px 180px at top right, rgb(226 211 248 / 25%), transparent 85%);
+  --border: #e9ddf7;
+  --accent: #6d3aa6;
+  --accent-bg: #f3edff;
+  --accent-border: #bda4d8;
+  --accent-hover: #e9ddf7;
+  --control-border: #9783ad;
+  --warm-accent: #a63f0b;
+  --dashboard-surface: #f3edff;
+  --radius: 18px;
+  --control-radius: 10px;
+  --section-gap: 24px;
+  --card-padding: clamp(18px, 2.5vw, 26px);
+  --progress-track: #e9ddf7;
+  --shadow: 0 3px 6px rgb(83 46 19 / 3%), 0 12px 30px rgb(83 46 19 / 5%);
+  font: 16px/1.6 system-ui, sans-serif;
+  color: var(--text);
+  background: #fff7ef;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+h1, h2, h3, h4, h5 { color: var(--text-h); line-height: 1.3; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.1rem); margin: 0 0 8px; letter-spacing: -0.03em; }
+h2 { font-size: 1.25rem; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 12px; }
+h3 { font-size: 1rem; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+button, input, select, textarea { font: inherit; }
+button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--accent-border); border-radius: 10px; background: var(--accent-bg); color: var(--text-h); cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: default; }
+input, select, textarea { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font-weight: 600; }
+button:not(:disabled):hover { background: var(--accent-hover); border-color: var(--accent); }
+progress { appearance: none; display: block; width: 100%; height: 10px; border: 0; border-radius: 999px; overflow: hidden; background: var(--progress-track); color: var(--accent); accent-color: var(--accent); }
+progress::-webkit-progress-bar { background: var(--progress-track); border-radius: 999px; }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 999px; }
+progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
+::selection { background: var(--accent-hover); color: var(--text-h); }
+
+.activity-kind-icon { display: inline-block; margin-inline-end: 6px; color: var(--accent); }
+.outline-icon { display: inline-block; flex: none; vertical-align: middle; }

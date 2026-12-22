@@ -1,0 +1,112 @@
+/* Keep the same content width and gutters as the 1200px viewport on wider screens. */
+:root { --app-max-width: 1200px; --app-gutter: clamp(16px, 4vw, 32px); }
+.app-navbar, .app-main { width: min(100%, var(--app-max-width)); margin-inline: auto; padding-inline: var(--app-gutter); }
+.app-header { background: var(--bg); border-bottom: 1px solid var(--border); }
+.app-navbar { padding-block: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; }
+.app-brand { font-size: 1.4rem; font-weight: 750; text-decoration: none; letter-spacing: -0.04em; }
+.app-navbar nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.app-navbar nav a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--text); font-weight: 600; }
+.app-navbar nav a:hover, .app-navbar nav a.active { background: var(--accent-bg); color: var(--accent); }
+.app-main { padding-block: 24px 48px; }
+.app-main .dashboard-page, .profile-page { display: grid; gap: var(--section-gap); padding: 0; text-align: left; }
+.dashboard-top-row, .dashboard-secondary, .profile-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section-gap); align-items: start; }
+.app-main :is(.surface, .dashboard-total, .dashboard-category, .goals, .activity-achievements, .recommendation, .activity-progression, .activity-streaks, .activity-card, .activity-form-section) { background: var(--card-glow), var(--card-surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--card-padding); margin-top: 0; min-width: 0; }
+.app-main .activity-history { width: 100%; padding: 0; }
+.app-main .activity-form-section { width: min(100%, 760px); }
+.app-main .goals-grid { grid-template-columns: minmax(0, 1fr); }
+.app-main .goal-card { padding: 16px 0; background: transparent; border-radius: 0; border-top: 1px solid var(--border); }
+.app-main .achievement-grid li { padding: 8px 0; background: transparent; }
+.app-main .achievement-grid { grid-template-columns: minmax(0, 1fr); }
+.dashboard-top-row > *, .dashboard-secondary > *, .profile-grid > *, .profile-page > * { min-width: 0; overflow-wrap: anywhere; }
+.profile-identity form { display: grid; gap: 8px; }
+.profile-name-controls { display: flex; flex-wrap: wrap; gap: 12px; }
+.profile-name-controls input { flex: 1 1 180px; min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text-h); }
+.profile-stat { font-size: 2rem; color: var(--text-h); font-weight: 650; font-variant-numeric: tabular-nums; }
+.muted { font-size: 0.85rem; }
+.app-main .set-groups-table { min-width: 280px; }
+@media (min-width: 768px) {
+  .dashboard-top-row, .dashboard-secondary, .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .app-main .goal-form fieldset { grid-template-columns: minmax(0, 1fr); }
+}
+
+.xp-breakdown { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 16px 0 0; font-size: 0.85rem; }
+.xp-breakdown dd { margin: 0; color: var(--text-h); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Shared theme controls; feature components keep their existing layouts. */
+.app-header { box-shadow: 0 2px 12px rgb(83 46 19 / 3%); }
+.app-main :is(button, input, select, textarea) { border-radius: var(--control-radius); }
+.app-main button { font-weight: 600; color: var(--accent); }
+.app-main button:not(:disabled):hover { background: var(--accent-hover); border-color: var(--accent); }
+.app-main :is(input, select, textarea) { border-color: var(--control-border); background-color: var(--bg); }
+.app-main :is(.goal-category, .recommendation-context) { display: inline-block; color: var(--accent); background: var(--accent-bg); padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+.app-main .dashboard-category h3 { color: var(--accent); }
+.app-main .dashboard-total-count { letter-spacing: -0.04em; }
+.app-main .dashboard-total-count span { letter-spacing: normal; }
+.app-main :is(.dashboard-category, .activity-card) h3 { font-weight: 650; }
+.app-main .goal-card:first-child { border-top: 0; padding-top: 0; }
+.app-main .activity-progression progress { height: 10px; }
+.app-main .activity-card dd { overflow-wrap: anywhere; }
+
+.app-main .streak-values dd { color: var(--warm-accent); }
+
+.dashboard-layout { display: grid; gap: var(--section-gap); min-width: 0; }
+.app-main .dashboard-categories { margin-top: 0; gap: var(--section-gap); }
+.app-main .dashboard-total { gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.app-main .dashboard-total-count { font-size: clamp(2.75rem, 6vw, 3.5rem); text-align: left; }
+.app-main .dashboard-summary { min-width: 0; }
+
+
+.app-main .text-action { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: var(--accent); font-size: .85rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.app-main .text-action:is(:any-link, button:not(:disabled)):hover { background: transparent; color: var(--text-h); }
+
+.connection-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.app-main .connection-filters button[aria-pressed="true"] { background: var(--accent); color: white; border-color: var(--accent); }
+
+.main-navigation .outline-icon { display: none; }
+.header-logout { margin-inline-start: auto; padding: 4px 10px; background: transparent; font-size: .85rem; }
+.header-logout-error { margin-bottom: 12px; }
+
+@media (max-width: 767px) {
+  .app-navbar { padding-block: 8px; }
+  .app-navbar .main-navigation {
+    position: fixed;
+    z-index: 20;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    min-height: calc(64px + env(safe-area-inset-bottom));
+    padding: 4px max(2px, env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(2px, env(safe-area-inset-left));
+    border-top: 1px solid var(--border);
+    background: var(--card-surface);
+    box-shadow: var(--shadow);
+  }
+  .app-navbar .main-navigation a { flex-direction: column; justify-content: center; gap: 2px; min-width: 0; padding: 3px 0; font-size: clamp(.5625rem, 2.4vw, .75rem); line-height: 1.2; overflow-wrap: anywhere; text-align: center; }
+  .main-navigation .outline-icon { display: block; }
+  .app-main { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  html { scroll-padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+}
+
+@media (min-width: 1024px) {
+  .app-main {
+    --section-heading-size: 1.375rem;
+    --card-heading-size: 1.25rem;
+    --subsection-heading-size: 1.125rem;
+    --detail-heading-size: 1rem;
+  }
+
+  .app-main h2 { font-size: var(--section-heading-size); }
+  .app-main :is(.dashboard-section-heading, .dashboard-total) h2 { font-weight: 650; }
+  .app-main :is(.achievement-collection-card, .challenge-card) h2,
+  .app-main :is(.dashboard-category, .recommendation-content) h3,
+  .app-main .history-section > summary { font-size: var(--card-heading-size); }
+
+  .app-main :is(.profile-grid, .goal-card, .activity-achievements, .goal-form) h3,
+  .app-main .activity-achievements .achievement-preview-title,
+  .app-main :is(.dashboard-details, .activity-card) h4,
+  .app-main .history-subsection > summary { font-size: var(--subsection-heading-size); font-weight: 650; }
+
+  .app-main .activity-record-exercise h5 { font-size: var(--detail-heading-size); font-weight: 650; }
+}

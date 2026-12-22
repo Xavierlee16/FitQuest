@@ -1,0 +1,11 @@
+.connections { display: grid; gap: 16px; }
+.people-search { display: grid; gap: 8px; }
+.people-search > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.people-search input { flex: 1 1 180px; min-width: 0; padding: 10px 12px; border: 1px solid var(--control-border); color: var(--text-h); }
+.connection-list { list-style: none; margin: 0; padding: 0; }
+.connection-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+.connection-list li + li { border-top: 1px solid var(--border); }
+.connection-list li > div { min-width: 0; overflow-wrap: anywhere; }
+.connection-list strong { color: var(--text-h); }
+.connection-list button { flex-shrink: 0; }
+@media (max-width: 340px) { .connection-list li { flex-wrap: wrap; } }

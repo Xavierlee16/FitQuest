@@ -1,0 +1,24 @@
+.achievement-collection { display: grid; gap: 20px; min-width: 0; }
+.achievement-collection-progress { margin: 16px 0; }
+.achievement-collection-progress p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-bottom: 10px; font-size: 0.9rem; }
+.achievement-collection-progress strong { color: var(--text-h); }
+.activity-achievements .achievement-preview-title { margin: 18px 0 8px; font-size: 0.9rem; }
+.achievement-preview { list-style: none; margin: 0; padding: 0; font-size: 0.85rem; }
+.achievement-preview li { padding: 6px 0; overflow-wrap: anywhere; text-transform: capitalize; }
+.achievement-preview span { color: var(--accent); margin-right: 4px; }
+.achievement-view-all { margin-top: 12px; }
+.achievement-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.achievement-filters a { display: inline-flex; align-items: center; padding: 8px 16px; min-height: 44px; border-radius: 999px; text-decoration: none; text-transform: capitalize; border: 1px solid var(--border); background: var(--card-surface); }
+.achievement-filters a[aria-current="page"] { color: white; background: var(--accent); border-color: var(--accent); }
+.achievement-collection-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section-gap); }
+.achievement-collection-card { overflow-wrap: anywhere; }
+.achievement-collection-card h2 { font-size: 1.1rem; text-transform: capitalize; }
+.achievement-state { font-size: 0.8rem; margin-bottom: 16px; text-transform: capitalize; }
+.achievement-collection-card.is-unlocked .achievement-state { color: var(--accent); font-weight: 650; }
+.app-main .achievement-collection-card.is-unlocked { border-color: var(--accent-border); }
+.app-main .achievement-collection-card.is-locked { background: var(--card-surface); box-shadow: none; border-style: dashed; }
+.achievement-card-progress { margin-top: 12px; font-size: 0.85rem; }
+@media (min-width: 768px) { .achievement-collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .achievement-collection-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.dashboard-back-link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; }

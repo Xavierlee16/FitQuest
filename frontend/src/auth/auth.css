@@ -1,0 +1,7 @@
+.auth-page { width: min(100% - 2rem, 28rem); margin: 3rem auto; }
+.auth-page form { display: grid; gap: .75rem; }
+.auth-page input { min-width: 0; width: 100%; box-sizing: border-box; }
+.auth-page form button { margin-top: .5rem; }
+.auth-page { display: grid; gap: 1rem; padding: var(--card-padding); background: var(--card-glow), var(--card-surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.auth-page input { padding: 10px 12px; border: 1px solid var(--control-border); border-radius: var(--control-radius); background: var(--bg); color: var(--text-h); }
+.auth-page button[type="submit"] { background: var(--accent); color: white; border-color: var(--accent); }

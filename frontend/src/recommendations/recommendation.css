@@ -1,0 +1,9 @@
+.recommendation { border-top: 1px solid var(--border); padding-top: 32px; }
+.recommendation-content { margin-top: 24px; padding: 4px 0 4px 20px; border-left: 3px solid var(--accent); overflow-wrap: anywhere; }
+.recommendation-context { font-size: 0.8rem; line-height: 1.6; text-transform: capitalize; color: var(--text); }
+.recommendation-content h3 { margin: 10px 0 12px; color: var(--text-h); font-size: 1.15rem; font-weight: 600; line-height: 1.5; }
+.recommendation-message { max-width: 72ch; line-height: 1.75; font-size: 0.95rem; color: var(--text-h); }
+.recommendation-state { margin-top: 24px; line-height: 1.6; }
+.recommendation button { margin-top: 12px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--accent-border); border-radius: 6px; background: var(--accent-bg); color: var(--text-h); font: inherit; cursor: pointer; }
+.recommendation button:disabled { opacity: 0.6; cursor: default; }
+.recommendation button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

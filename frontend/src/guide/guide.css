@@ -1,0 +1,10 @@
+.user-guide { display: grid; gap: var(--section-gap); min-width: 0; }
+.user-guide section { display: grid; gap: 12px; align-content: start; }
+.user-guide h2 { margin-bottom: 0; }
+.user-guide ul { margin: 0; padding-left: 20px; }
+.guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--section-gap); }
+.guide-table { overflow-x: auto; }
+.guide-table table { width: 100%; border-collapse: collapse; text-align: left; }
+.guide-table caption { text-align: left; padding-bottom: 8px; }
+.guide-table th, .guide-table td { padding: 8px; border-bottom: 1px solid var(--border); }
+@media (max-width: 640px) { .guide-grid { grid-template-columns: minmax(0, 1fr); } }

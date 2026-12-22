@@ -1,0 +1,13 @@
+.leaderboard-page { display: grid; gap: 1rem; min-width: 0; }
+.leaderboard-list { list-style: none; margin: 0; padding: 0; }
+.leaderboard-list li { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: center; gap: .65rem; padding: 1rem .5rem; border-bottom: 1px solid var(--border); }
+.leaderboard-list li:last-child { border-bottom: 0; }
+.leaderboard-list strong { overflow-wrap: anywhere; }
+.leaderboard-self { background: var(--accent-bg); border-radius: .7rem; }
+@media (max-width: 380px) {
+  .leaderboard-list li { grid-template-columns: 2rem minmax(0, 1fr); }
+  .leaderboard-list li > :last-child { grid-column: 2; }
+}
+
+.leaderboard-week { display: grid; gap: 6px; max-width: 360px; }
+.leaderboard-week select { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: var(--control-radius); background: var(--card-surface); color: var(--text-h); }
